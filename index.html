@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Credencial CETis</title>
+</head>
+<body>
+
+  <h1>Captura de credencial</h1>
+
+  <form id="formulario">
+    <p>Plantel CETis No.: <input type="number" id="plantel" required></p>
+    <p>Nombre completo: <input type="text" id="nombre" required></p>
+    <p>No. de control: <input type="text" id="control" required></p>
+    <p>CURP: <input type="text" id="curp" maxlength="18" required></p>
+    <p>Especialidad: <input type="text" id="especialidad" required></p>
+    <p>Semestre: <input type="number" id="semestre" min="1" max="6" required></p>
+    <p>Grupo: <input type="text" id="grupo" required></p>
+    <p>Turno:
+      <select id="turno">
+        <option>Matutino</option>
+        <option>Vespertino</option>
+      </select>
+    </p>
+    <button type="submit">Mostrar credencial</button>
+    <button type="reset">Limpiar</button>
+  </form>
+
+  <div id="credencial" hidden>
+    <h2>CETis No. <span id="verPlantel"></span></h2>
+    <p>Nombre: <span id="verNombre"></span></p>
+    <p>No. de control: <span id="verControl"></span></p>
+    <p>CURP: <span id="verCurp"></span></p>
+    <p>Especialidad: <span id="verEspecialidad"></span></p>
+    <p>Semestre: <span id="verSemestre"></span></p>
+    <p>Grupo: <span id="verGrupo"></span></p>
+    <p>Turno: <span id="verTurno"></span></p>
+    <p><small>Práctica escolar - Sin validez oficial</small></p>
+  </div>
+
+  <script>
+    // Se ejecuta al presionar "Mostrar credencial"
+    formulario.onsubmit = function (evento) {
+      evento.preventDefault(); // Evita que la página se recargue
+
+      // Copia cada dato del formulario a la credencial
+      verPlantel.textContent = plantel.value;
+      verNombre.textContent = nombre.value;
+      verControl.textContent = control.value;
+      verCurp.textContent = curp.value;
+      verEspecialidad.textContent = especialidad.value;
+      verSemestre.textContent = semestre.value;
+      verGrupo.textContent = grupo.value;
+      verTurno.textContent = turno.value;
+
+      credencial.hidden = false; // Muestra la credencial
+    };
+
+    // Se ejecuta al presionar "Limpiar"
+    formulario.onreset = function () {
+      credencial.hidden = true;
+    };
+  </script>
+
+</body>
+</html>
